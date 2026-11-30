@@ -1,10 +1,11 @@
 # DataPlotly
 
 [![QGIS.org](https://img.shields.io/badge/QGIS.org-published-green)](https://plugins.qgis.org/plugins/DataPlotly/)
-[![Test plugin](https://github.com/ghtmtt/DataPlotly/actions/workflows/tests.yaml/badge.svg)](https://github.com/ghtmtt/DataPlotly/actions/workflows/test_plugin.yaml)
+[![Tests](https://github.com/ghtmtt/DataPlotly/actions/workflows/tests.yml/badge.svg)](https://github.com/ghtmtt/DataPlotly/actions/workflows/tests.yml)
+[![documentation](https://github.com/ghtmtt/DataPlotly/actions/workflows/documentation.yml/badge.svg)](https://github.com/ghtmtt/DataPlotly/actions/workflows/documentation.yml)
 [![Transifex 🗺](https://github.com/ghtmtt/DataPlotly/actions/workflows/transifex.yml/badge.svg)](https://github.com/ghtmtt/DataPlotly/actions/workflows/transifex.yml)
 
-**Documentation: https://dataplotly-docs.readthedocs.io/en/latest/intro.html**
+[Documentation](https://ghtmtt.github.io/DataPlotly/en/)
 
 The DataPlotly plugin allows creation of [D3](https://d3js.org/)-like
 interactive plots directly within QGIS, thanks to the [Plotly](https://plot.ly/python/)
