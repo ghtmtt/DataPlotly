@@ -30,6 +30,13 @@ version = plugin_md.get("general").get("version")
 
 html_theme = "sphinx_rtd_theme"
 
+html_theme_options = {
+    'collapse_navigation': False,
+    'includehidden': True,
+    'navigation_depth': 4,
+    'titles_only': False,
+}
+
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
@@ -42,7 +49,19 @@ html_theme = "sphinx_rtd_theme"
 
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.todo', 'sphinx.ext.imgmath', 'sphinx.ext.viewcode']
+
+extensions = [
+    # Sphinx included
+    "sphinx.ext.autosectionlabel",
+    "sphinx.ext.extlinks",
+    "sphinx.ext.githubpages",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.viewcode",
+    # 3rd party
+    "myst_parser",
+    "sphinx_copybutton",
+    "sphinx_rtd_theme",
+]
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -78,6 +97,10 @@ gettext_compact = False
 # set up the languages list
 languages = ['en', 'it', 'es', 'fr', 'nl', 'sv']
 
+source_suffix = {
+    '.rst': 'restructuredtext',
+    '.md': 'markdown',
+}
 
 # -- Options for HTML output ---------------------------------------------------
 
@@ -97,7 +120,8 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '.venv']
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-# html_static_path = ['_static']
+html_static_path = ['_static']
+html_favicon = '_static/icon.png'
 
 # build the html context (values can be retrieved from the jinja template)
 html_context = {}
