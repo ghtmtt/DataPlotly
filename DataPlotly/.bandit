@@ -1,0 +1,3 @@
+[bandit]
+# Ignore asserts adn try-except
+skips = B101,B110
