@@ -17,7 +17,7 @@ def help_doc_url(locale):
     """return the correct help url with locale
     """
     generic_url = f"https://ghtmtt.github.io/DataPlotly/{locale}/"
-    response = requests.get(generic_url)
+    response = requests.get(generic_url, timeout=10)
 
     # fallback to en if there are no translations
     if response.status_code != 200:
