@@ -51,16 +51,6 @@ resource_name          = contour
 replace_edited_strings = false
 keep_translations      = false
 
-[o:dataplotly:p:dataplotly-manual:r:from_console]
-file_filter            = docs/locale/<lang>/LC_MESSAGES/from_console.po
-source_file            = docs/locale/en/LC_MESSAGES/from_console.po
-source_lang            = en
-type                   = PO
-minimum_perc           = 0
-resource_name          = from_console
-replace_edited_strings = false
-keep_translations      = false
-
 [o:dataplotly:p:dataplotly-manual:r:histogram]
 file_filter            = docs/locale/<lang>/LC_MESSAGES/histogram.po
 source_file            = docs/locale/en/LC_MESSAGES/histogram.po
