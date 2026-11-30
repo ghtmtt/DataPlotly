@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 4.7.0 - 2026-11-30
+
+* [feature] refactored print layout engine thanks to @bruno-portfolio
+* [feature] new documentation on github pages and transifex repositry
+
 ## 4.6.0 - 2026-10-08
 
 * [feature] scatter 3D in Processing
