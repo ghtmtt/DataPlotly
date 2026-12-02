@@ -31,7 +31,7 @@ def read_project(project_path: Path) -> QDomDocument:
         QDocument: document
     """
     xml_file = QFile(project_path)
-    if xml_file.open(QIODevice.ReadOnly):
+    if xml_file.open(QIODevice.OpenModeFlag.ReadOnly):
         xml_doc = QDomDocument()
         xml_doc.setContent(xml_file)
         xml_file.close()
@@ -183,9 +183,9 @@ def test_009_add_new_dock_validator(dock_manager: DataPlotlyDockManager):
 
     # Dockid is valid
     state, _, _ = validator.validate("NewDockId", None)
-    assert state == QValidator.Acceptable
+    assert state == QValidator.State.Acceptable
 
     # Dockid can not be empty / No underscore / Not already taken
     for bad_dock_id in ["", "with_underscore", "DataPlotly2"]:
         state, _, _ = validator.validate(bad_dock_id, None)
-        assert state == QValidator.Intermediate
+        assert state == QValidator.State.Intermediate
