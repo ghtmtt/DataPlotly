@@ -23,7 +23,6 @@ import os.path
 
 from functools import partial
 
-import requests
 
 from qgis.core import QgsApplication, QgsExpression, QgsProject
 from qgis.gui import QgsGui

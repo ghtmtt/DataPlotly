@@ -95,6 +95,8 @@ locale_dirs = ['locale/']
 gettext_compact = False
 
 # set up the languages list
+# Important, if the list is edited, it must match the list in DataPlotly/core/core_utils.py
+# Function "help_doc_url"
 languages = ['en', 'it', 'es', 'fr', 'nl', 'sv']
 
 source_suffix = {

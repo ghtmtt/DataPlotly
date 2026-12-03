@@ -7,23 +7,21 @@ the Free Software Foundation; either version 2 of the License, or
 """
 import uuid
 
-import requests
 
 from qgis.PyQt.QtCore import QByteArray
 
 DOC_URL = "https://ghtmtt.github.io/DataPlotly/"
 
-def help_doc_url(locale):
+def help_doc_url(locale: str) -> str:
     """return the correct help url with locale
     """
-    generic_url = f"https://ghtmtt.github.io/DataPlotly/{locale}/"
-    response = requests.get(generic_url, timeout=10)
+    # Important, if the list is edited, it must match the list in docs/conf.py
+    # Variable "languages"
+    languages = ['en', 'it', 'es', 'fr', 'nl', 'sv']
+    if locale not in languages:
+        locale = "en"
 
-    # fallback to en if there are no translations
-    if response.status_code != 200:
-        return "https://ghtmtt.github.io/DataPlotly/en/"
-    else:
-        return generic_url
+    return f"https://ghtmtt.github.io/DataPlotly/{locale}/"
 
 def safe_str_xml(s):
     """ replaces spaces by .
