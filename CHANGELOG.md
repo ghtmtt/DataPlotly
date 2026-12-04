@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 4.7.1 - 2026-12-04
+
+* [bugfix] locale settings bugfix thanks to @Gustry
+* some minor bugfixes
+* last release for old QGIS version, next releases will be for QGIS >= 3.40
+
 ## 4.7.0 - 2026-11-30
 
 * [feature] refactored print layout engine thanks to @bruno-portfolio
