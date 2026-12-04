@@ -79,6 +79,7 @@ export UID=$(shell id -u)
 export GID=$(shell id -g)
 docker-test:
 	cd .docker && docker compose up \
+		--build \
 		--quiet-pull \
 		--abort-on-container-exit \
 		--exit-code-from qgis

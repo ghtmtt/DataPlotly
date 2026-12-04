@@ -17,7 +17,8 @@ jobs:
         qgis_version: [
           "3.34",
           "3.40",
-          # "3.44", # troubles with PyQt5.QtWebEngineWidgets
+          "3.44",
+          "4.4",
         ]
     steps:
       - name: Checkout
