@@ -1,7 +1,11 @@
 services:
   qgis:
     user: ${UID}:${GID}
-    image: ${QGIS_IMAGE_TAG}
+    image: dataplotly-tests:${QGIS_VERSION}
+    build:
+      context: .
+      args:
+        QGIS_IMAGE_TAG: ${QGIS_IMAGE_TAG}
     network_mode: host
     container_name: DataPlotly-tests
     environment:

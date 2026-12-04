@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Require QGIS minimal version 3.40
+
 ## 4.7.1 - 2026-12-04
 
 * [bugfix] locale settings bugfix thanks to @Gustry
