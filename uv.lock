@@ -415,7 +415,7 @@ dev = [
     { name = "coverage", extras = ["toml"] },
     { name = "mypy" },
     { name = "pytest" },
-    { name = "pytest-qgis", git = "https://github.com/3liz/pytest-qgis.git" },
+    { name = "pytest-qgis" },
     { name = "ruff" },
     { name = "semver" },
 ]
@@ -426,7 +426,7 @@ lint = [
 packaging = [{ name = "qgis-plugin-ci" }]
 tests = [
     { name = "pytest" },
-    { name = "pytest-qgis", git = "https://github.com/3liz/pytest-qgis.git" },
+    { name = "pytest-qgis" },
     { name = "semver" },
 ]
 
@@ -856,10 +856,14 @@ wheels = [
 
 [[package]]
 name = "pytest-qgis"
-version = "2.1.0"
-source = { git = "https://github.com/3liz/pytest-qgis.git#555b184158a58f6922e0dfb6df25ad90b2cc8c24" }
+version = "5.0.3"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ad/04/9e0c9aa717af88f862f740ee68980c151c220c65a6a32e7f2f4bdbdbcdee/pytest_qgis-5.0.3.tar.gz", hash = "sha256:9cd5a8938ea89085961cb82307209ecff5354befd753b2bf1c96fb7249b52cbc", size = 33253, upload-time = "2026-12-05T13:02:33.813Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fc/2c/2879586f0d74934a00e073a2b70ae321ef927e9e57b65f3eb6a323213f85/pytest_qgis-5.0.3-py3-none-any.whl", hash = "sha256:33d03d38e144e3cf75d16f1b232ef10378007dd8788373fa226438335b7116e9", size = 33860, upload-time = "2026-12-05T13:02:32.778Z" },
 ]
 
 [[package]]
