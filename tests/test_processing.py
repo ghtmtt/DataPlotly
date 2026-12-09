@@ -162,3 +162,48 @@ def test_scatter3d_figure(data: Path, output_dir: Path):
 
     z = decode_array_1d(result_dict["data"][0]["z"])
     assert z == [72.31, 86.03, 85.26, 81.11, 131.59, 95.36, 112.88, 80.55, 78.34]
+
+
+def test_histogram_figure(data: Path, output_dir: Path):
+    """Test for the Processing histogram"""
+    from qgis import processing
+
+    class Feedback(QgsProcessingFeedback):
+        def reportError(self, msg: str, fatalError: bool = False):
+            print("\n::test_histogram_figure::error", msg)
+
+    layer_path = data.joinpath("test_layer.shp")
+
+    vl = QgsVectorLayer(str(layer_path), "test_layer", "ogr")
+
+    context = QgsProcessingContext()
+    context.setTemporaryFolder(str(output_dir))
+
+    result = processing.run(
+        "DataPlotly:histogram",
+        {
+            "INPUT": vl,
+            "XEXPRESSION": '"so4"',
+            "NBINS": 5,
+            "COLOR": QColor(142, 186, 217),
+            "FACET_COL": "",
+            "FACET_ROW": "",
+            "OFFLINE": False,
+            "SHOW_LEGEND": True,
+            "OUTPUT_HTML_FILE": "TEMPORARY_OUTPUT",
+            "OUTPUT_JSON_FILE": "TEMPORARY_OUTPUT",
+        },
+        context=context,
+        feedback=Feedback(),
+    )
+
+    with open(result["OUTPUT_JSON_FILE"]) as f:
+        result_dict = json.load(f)
+
+    trace = result_dict["data"][0]
+    assert trace["type"] == "histogram"
+    assert trace["nbinsx"] == 5
+
+    x = decode_array_1d(trace["x"])
+    assert x == [98, 88, 267, 329, 319, 137, 350, 151, 203]
+    assert "y" not in trace

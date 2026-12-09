@@ -21,8 +21,9 @@
 
 import os
 
-from DataPlotly.processing.dataplotly_generic_plot import DataPlotlyProcessingPlot
 from qgis.PyQt.QtGui import QIcon
+
+from DataPlotly.processing.dataplotly_generic_plot import DataPlotlyProcessingPlot
 
 
 class DataPlotlyProcessingScatter3D(DataPlotlyProcessingPlot):
