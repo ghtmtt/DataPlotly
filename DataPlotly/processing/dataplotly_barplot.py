@@ -19,9 +19,9 @@
  ***************************************************************************/
 """
 
-from qgis.PyQt.QtGui import QIcon
-
 import os
+
+from qgis.PyQt.QtGui import QIcon
 
 from .dataplotly_generic_plot import DataPlotlyProcessingPlot
 
