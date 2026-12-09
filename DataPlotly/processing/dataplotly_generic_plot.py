@@ -21,27 +21,27 @@
 
 from collections import defaultdict
 
-from qgis.core import (
-    QgsProcessingParameterFeatureSource,
-    QgsProcessingParameterExpression,
-    QgsProcessingParameterNumber,
-    QgsExpression,
-    QgsProcessingParameters,
-    QgsProcessingException,
-    QgsProcessingParameterFileDestination,
-    QgsProcessingParameterDefinition,
-    QgsProcessingParameterColor,
-    QgsProcessingAlgorithm,
-    QgsFeatureRequest,
-    QgsPropertyDefinition,
-    QgsProcessingParameterBoolean,
-)
-
-from qgis.PyQt.QtCore import QCoreApplication
-from qgis.PyQt.QtGui import QIcon
-
 import pandas as pd
 import plotly.express as px
+
+from qgis.core import (
+    QgsExpression,
+    QgsFeatureRequest,
+    QgsProcessingAlgorithm,
+    QgsProcessingException,
+    QgsProcessingParameterBoolean,
+    QgsProcessingParameterColor,
+    QgsProcessingParameterDefinition,
+    QgsProcessingParameterEnum,
+    QgsProcessingParameterExpression,
+    QgsProcessingParameterFeatureSource,
+    QgsProcessingParameterFileDestination,
+    QgsProcessingParameterNumber,
+    QgsProcessingParameters,
+    QgsPropertyDefinition,
+)
+from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtGui import QIcon
 
 
 class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
@@ -59,6 +59,9 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
     FACET_COL = "FACET_ROW"
     FACET_ROW = "FACET_COL"
     SHOW_LEGEND = 'SHOW_LEGEND'
+    NBINS = "NBINS"
+    HISTFUNC = "HISTFUNC"
+    HISTFUNC_OPTIONS = ["count", "sum", "avg", "min", "max"]
     OUTPUT_HTML_FILE = "OUTPUT_HTML_FILE"
     OUTPUT_JSON_FILE = "OUTPUT_JSON_FILE"
 
@@ -117,6 +120,8 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
             self.YEXPRESSION,
             self.tr("Y Field"),
             parentLayerParameterName=self.INPUT,
+            # in the histogram Y is optional and aggregated with histfunc
+            optional=plot_type in ("histogram",),
         )
         z_field = QgsProcessingParameterExpression(
             self.ZEXPRESSION,
@@ -196,6 +201,24 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
             self.SHOW_LEGEND, self.tr("Show Legend"), True
         )
 
+        # histogram
+        nbins_param = QgsProcessingParameterNumber(
+            self.NBINS,
+            self.tr("Number of bins (0 = automatic)"),
+            type=QgsProcessingParameterNumber.Integer,
+            defaultValue=0,
+            minValue=0,
+        )
+
+        # histogram
+        histfunc_param = QgsProcessingParameterEnum(
+            self.HISTFUNC,
+            self.tr("Aggregation function (used only when Y Field is set)"),
+            options=self.HISTFUNC_OPTIONS,
+            defaultValue=0,
+        )
+        histfunc_param.setFlags(QgsProcessingParameterDefinition.FlagAdvanced)
+
 
         # add to the dictionary the list of the common parameters
         plot_types_dict[plot_type].append(input_layer)
@@ -206,10 +229,13 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         plot_types_dict[plot_type].append(color_param)
         if plot_type in ("scatter",):
             plot_types_dict[plot_type].append(size_param)
+        if plot_type in ("histogram",):
+            plot_types_dict[plot_type].append(nbins_param)
+            plot_types_dict[plot_type].append(histfunc_param)
         plot_types_dict[plot_type].append(offline_param)
         plot_types_dict[plot_type].append(output_html)
         plot_types_dict[plot_type].append(output_json)
-        if self.plot_type in ('scatter', 'bar'):
+        if self.plot_type in ('scatter', 'bar', 'histogram'):
             plot_types_dict[plot_type].append(facet_row)
             plot_types_dict[plot_type].append(facet_col)
             plot_types_dict[plot_type].append(show_legend)
@@ -278,11 +304,15 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
             raise QgsProcessingException(x_expression.parserErrorString())
 
         y_expression = self.parameterAsString(parameters, self.YEXPRESSION, context)
-        y_expression = QgsExpression(y_expression)
+        if y_expression:
+            y_expression = QgsExpression(y_expression)
 
-        if y_expression.hasParserError():
-            y_expression.prepare(expressionContext)
-            raise QgsProcessingException(y_expression.parserErrorString())
+            if y_expression.hasParserError():
+                y_expression.prepare(expressionContext)
+                raise QgsProcessingException(y_expression.parserErrorString())
+        else:
+            # Y is optional only for the histogram
+            y_expression = None
 
         if parameters.get(self.ZEXPRESSION):
             z_expression = self.parameterAsString(parameters, self.ZEXPRESSION, context)
@@ -301,6 +331,11 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         color_property = None
         if QgsProcessingParameters.isDynamic(parameters, "COLOR"):
             color_property = parameters["COLOR"]
+
+        nbins = self.parameterAsInt(parameters, self.NBINS, context)
+        histfunc = self.HISTFUNC_OPTIONS[
+            self.parameterAsEnum(parameters, self.HISTFUNC, context)
+        ]
 
         facet_row = self.parameterAsString(parameters, self.FACET_ROW, context)
         facet_row_expression = QgsExpression(facet_row)
@@ -332,7 +367,9 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         )
 
         # start building the object to create the pandas dataframe
-        colnames = ["x", "y"]
+        colnames = ["x"]
+        if y_expression:
+            colnames.append("y")
         if self.plot_type in ('scatter_3d',):
             colnames.append('z')
         colnames.append("customdata")
@@ -351,11 +388,13 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
             expressionContext.setFeature(f)
 
             x_val = x_expression.evaluate(expressionContext)
-            y_val = y_expression.evaluate(expressionContext)
             ids = f.id()
 
             tl.append(x_val)
-            tl.append(y_val)
+
+            if y_expression:
+                y_val = y_expression.evaluate(expressionContext)
+                tl.append(y_val)
 
             if self.plot_type in ('scatter_3d',):
                 z_val = z_expression.evaluate(expressionContext)
@@ -403,7 +442,7 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         # generic plot parameters (for all plot types)
         plot_params = {
             "x": "x",
-            "y": "y",
+            "y": "y" if y_expression else None,
             "color": "color" if color_property else None
         }
 
@@ -420,10 +459,17 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         if self.plot_type in ('scatter_3d',):
             plot_params['z'] = 'z'
 
+        # only if histogram
+        if self.plot_type in ('histogram',):
+            if nbins > 0:
+                plot_params["nbins"] = nbins
+            if y_expression:
+                plot_params["histfunc"] = histfunc
+
         if color_property is None:
             fig_update_params[self.plot_type]["marker_color"] = color.name()
 
-        if self.plot_type in ('scatter', 'bar'):
+        if self.plot_type in ('scatter', 'bar', 'histogram'):
             plot_params["facet_row"] = "facet_row" if facet_row else None
             plot_params["facet_col"] = "facet_col" if facet_col else None
 
