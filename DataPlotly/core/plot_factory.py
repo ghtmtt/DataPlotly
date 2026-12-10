@@ -303,7 +303,7 @@ class PlotFactory(QObject):  # pylint:disable=too-many-instance-attributes
             required_values = []
 
             # X
-            if self.settings.properties.get('x_name') or x_expression:
+            if self.settings.plot_type != "radar":
                 required_values.append(x)
 
             # Y
