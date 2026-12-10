@@ -24,6 +24,7 @@ from collections import defaultdict
 import pandas as pd
 import plotly.express as px
 
+from plotly.offline import get_plotlyjs_version
 from qgis.core import (
     QgsExpression,
     QgsFeatureRequest,
@@ -353,7 +354,9 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
 
         offline = self.parameterAsBool(parameters, self.OFFLINE, context)
         if not offline:
-            offline = "cdn"
+            # pass an explicit cdn url: for some environments and plotly versions
+            # just "cdn" is not doing anything
+            offline = f"https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js"
 
         show_legend = self.parameterAsBool(parameters, self.SHOW_LEGEND, context)
         feedback.pushDebugInfo(f"{show_legend}")
