@@ -296,7 +296,9 @@ class PlotFactory(QObject):  # pylint:disable=too-many-instance-attributes
             y_radar_value = None
             if y_fields_expression:
                 y_radar_value = y_fields_expression.evaluate(context)
-                if y_radar_value == NULL or y_radar_value is None:
+                if isinstance(y_radar_value, list):
+                    y_radar_value = [None if i == NULL else i for i in y_radar_value]
+                else:
                     continue
 
             # check if the x,y,z fields used
