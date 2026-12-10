@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 4.7.2 - 2026-12-10
+
 * Require QGIS minimal version 3.40
+* [feature] new histogram plot in Processing framework
+* [bugfix] fix radar plot bug thanks to @soaubier
+* minor test framework fixes, thanks to @Gustry
 
 ## 4.7.1 - 2026-12-04
 
