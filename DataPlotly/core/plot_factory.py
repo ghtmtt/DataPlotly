@@ -302,8 +302,9 @@ class PlotFactory(QObject):  # pylint:disable=too-many-instance-attributes
             # check if the x,y,z fields used
             required_values = []
 
-            # X is always required
-            required_values.append(x)
+            # X
+            if self.settings.plot_type != "radar":
+                required_values.append(x)
 
             # Y
             if self.settings.properties.get('y_name') or y_expression:
