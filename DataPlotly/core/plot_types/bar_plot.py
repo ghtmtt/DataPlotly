@@ -80,4 +80,19 @@ class BarPlotFactory(PlotType):
 
         layout['barmode'] = settings.layout['bar_mode']
 
+        # adapt title and axis type when horizontal
+        if settings.properties['box_orientation'] == 'h':
+
+            y_title = settings.properties["x_name"]
+            x_title = settings.properties["y_name"]
+
+            layout['xaxis'].update({
+                'title': x_title,
+            })
+
+            layout['yaxis'].update({
+                'type': 'category',
+                'title': y_title
+            })
+
         return layout
