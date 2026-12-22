@@ -20,14 +20,16 @@
  ***************************************************************************/
 """
 from qgis.core import Qgis, QgsMessageLog, QgsProcessingProvider
+
 from DataPlotly.gui.gui_utils import GuiUtils
 
 try:
     # 🐼
-    from DataPlotly.processing.dataplotly_scatterplot import DataPlotlyProcessingScatterPlot
     from DataPlotly.processing.dataplotly_barplot import DataPlotlyProcessingBarPlot
-    from DataPlotly.processing.dataplotly_scatter3d import DataPlotlyProcessingScatter3D
     from DataPlotly.processing.dataplotly_histogram import DataPlotlyProcessingHistogram
+    from DataPlotly.processing.dataplotly_scatter3d import DataPlotlyProcessingScatter3D
+    from DataPlotly.processing.dataplotly_scatterplot import DataPlotlyProcessingScatterPlot
+    from DataPlotly.processing.dataplotly_ternary import DataPlotlyProcessingTernaryPlot
     WITH_PANDAS = True
 except ImportError:
     WITH_PANDAS = False
@@ -93,3 +95,4 @@ class DataPlotlyProvider(QgsProcessingProvider):
             self.addAlgorithm(DataPlotlyProcessingBarPlot())
             self.addAlgorithm(DataPlotlyProcessingScatter3D())
             self.addAlgorithm(DataPlotlyProcessingHistogram())
+            self.addAlgorithm(DataPlotlyProcessingTernaryPlot())
