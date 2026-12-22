@@ -137,7 +137,7 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
 
         output_html = QgsProcessingParameterFileDestination(
             self.OUTPUT_HTML_FILE,
-            self.tr(f"{self.plot_type.title()} Plot"),
+            self.tr(f"{plot_type.title()} Plot"),
             self.tr("HTML files (*.html)"),
         )
 
@@ -199,7 +199,10 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         )
 
         show_legend = QgsProcessingParameterBoolean(
-            self.SHOW_LEGEND, self.tr("Show Legend"), True
+            self.SHOW_LEGEND,
+            self.tr("Show Legend"),
+            optional=False,
+            defaultValue=True
         )
 
         # histogram
@@ -225,21 +228,22 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         plot_types_dict[plot_type].append(input_layer)
         plot_types_dict[plot_type].append(x_field)
         plot_types_dict[plot_type].append(y_field)
-        if plot_type in ("scatter_3d",):
-            plot_types_dict[plot_type].append(z_field)
         plot_types_dict[plot_type].append(color_param)
+        plot_types_dict[plot_type].append(offline_param)
+        plot_types_dict[plot_type].append(output_html)
+        plot_types_dict[plot_type].append(output_json)
+        if plot_type in ("scatter_ternary", "scatter_3d"):
+            plot_types_dict[plot_type].append(z_field)
         if plot_type in ("scatter",):
             plot_types_dict[plot_type].append(size_param)
         if plot_type in ("histogram",):
             plot_types_dict[plot_type].append(nbins_param)
             plot_types_dict[plot_type].append(histfunc_param)
-        plot_types_dict[plot_type].append(offline_param)
-        plot_types_dict[plot_type].append(output_html)
-        plot_types_dict[plot_type].append(output_json)
-        if self.plot_type in ('scatter', 'bar', 'histogram'):
+        if plot_type in ('scatter', 'bar', 'histogram', 'scatter_ternary'):
+            plot_types_dict[plot_type].append(show_legend)
+        if plot_type in ('scatter', 'bar', 'histogram'):
             plot_types_dict[plot_type].append(facet_row)
             plot_types_dict[plot_type].append(facet_col)
-            plot_types_dict[plot_type].append(show_legend)
 
 
         return plot_types_dict[plot_type]
@@ -359,7 +363,6 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
             offline = f"https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js"
 
         show_legend = self.parameterAsBool(parameters, self.SHOW_LEGEND, context)
-        feedback.pushDebugInfo(f"{show_legend}")
 
         output_html = self.parameterAsFileOutput(
             parameters, self.OUTPUT_HTML_FILE, context
@@ -370,11 +373,20 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         )
 
         # start building the object to create the pandas dataframe
-        colnames = ["x"]
+        if self.plot_type in ('scatter_ternary',):
+            colnames = ['a']
+        else:
+            colnames = ["x"]
         if y_expression:
-            colnames.append("y")
+            if self.plot_type in ('scatter_ternary',):
+                colnames.append("b")
+            else:
+                colnames.append("y")
+        if self.plot_type in ('scatter_ternary',):
+            colnames.append('c')
         if self.plot_type in ('scatter_3d',):
             colnames.append('z')
+
         colnames.append("customdata")
         data = []
 
@@ -399,7 +411,7 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
                 y_val = y_expression.evaluate(expressionContext)
                 tl.append(y_val)
 
-            if self.plot_type in ('scatter_3d',):
+            if self.plot_type in ('scatter_ternary', 'scatter_3d'):
                 z_val = z_expression.evaluate(expressionContext)
                 tl.append(z_val)
 
@@ -443,11 +455,18 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
         df = pd.DataFrame(data=data, columns=colnames)
 
         # generic plot parameters (for all plot types)
-        plot_params = {
-            "x": "x",
-            "y": "y" if y_expression else None,
-            "color": "color" if color_property else None
-        }
+        if self.plot_type in ('scatter_ternary',):
+            plot_params = {
+                "a": "a",
+                "b": "b" if y_expression else None,
+                "color": "color" if color_property else None
+            }
+        else:
+            plot_params = {
+                "x": "x",
+                "y": "y" if y_expression else None,
+                "color": "color" if color_property else None
+            }
 
         # initialize the updating dictionary (different depending on the plot parameters)
         fig_update_params = defaultdict(dict)
@@ -461,6 +480,8 @@ class DataPlotlyProcessingPlot(QgsProcessingAlgorithm):
 
         if self.plot_type in ('scatter_3d',):
             plot_params['z'] = 'z'
+        if self.plot_type in ('scatter_ternary',):
+            plot_params['c'] = 'c'
 
         # only if histogram
         if self.plot_type in ('histogram',):

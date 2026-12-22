@@ -207,3 +207,50 @@ def test_histogram_figure(data: Path, output_dir: Path):
     x = decode_array_1d(trace["x"])
     assert x == [98, 88, 267, 329, 319, 137, 350, 151, 203]
     assert "y" not in trace
+
+def test_scatter_ternary(data: Path, output_dir: Path):
+    """Test for the Processing ternaryplot"""
+    from qgis import processing
+
+    class Feedback(QgsProcessingFeedback):
+        def reportError(self, msg: str, fatalError: bool = False):
+            print("\n::test_ternaryplot_figure::error", msg)
+
+    layer_path = data.joinpath("test_layer.shp")
+
+    vl = QgsVectorLayer(str(layer_path), "test_layer", "ogr")
+
+    context = QgsProcessingContext()
+    context.setTemporaryFolder(str(output_dir))
+
+    result = processing.run(
+        "DataPlotly:ternaryplot",
+        {
+            "INPUT": vl,
+            "XEXPRESSION": '"so4"',
+            "YEXPRESSION": '"ca"',
+            "ZEXPRESSION": '"mg"',
+            "COLOR": QColor(142, 186, 217),
+            "SHOW_LEGEND": True,
+            "OFFLINE": False,
+            "OUTPUT_HTML_FILE": "TEMPORARY_OUTPUT",
+            "OUTPUT_JSON_FILE": "TEMPORARY_OUTPUT",
+        },
+        context=context,
+        feedback=Feedback(),
+    )
+
+    with open(result["OUTPUT_JSON_FILE"]) as f:
+        result_dict = json.load(f)
+
+    trace = result_dict["data"][0]
+    assert trace["type"] == "scatterternary"
+
+    a = decode_array_1d(result_dict["data"][0]["a"])
+    assert a == [98, 88, 267, 329, 319, 137, 350, 151, 203]
+
+    b = decode_array_1d(result_dict["data"][0]["b"])
+    assert b == [81.87, 22.26, 74.16, 35.05, 46.64, 126.73, 116.44, 108.25, 110.45]
+
+    c = decode_array_1d(result_dict["data"][0]["c"])
+    assert c == [72.31, 86.03, 85.26, 81.11, 131.59, 95.36, 112.88, 80.55, 78.34]
