@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="it" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Plotly &mdash; Documentazione DataPlotly  </title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+    <link rel="shortcut icon" href="_static/icon.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=3fd72285"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/translations.js?v=45930005"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Indice" href="genindex.html" />
+    <link rel="search" title="Cerca" href="search.html" />
+    <link rel="next" title="Utilizzo basico di DataPlotly" href="basic_usage.html" />
+    <link rel="prev" title="DataPlotly documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DataPlotly
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Cerca documenti" aria-label="Cerca documenti" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu di navigazione">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Data Plotly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Utilizzo basico di DataPlotly</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#add-a-plot">Aggiungi un grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#multi-plots">Multi grafici</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#overlapping-plots">Sovrapposizione grafici</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#subplots">Multi grafici</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_usage.html#id1">|</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#save-plot">Salva grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#raw-plot-code">Codice del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#layer-fields-tips">Consigli e trucchi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#using-expressions">Usare le espressioni</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#use-only-selected-features">Usa solo le geometrie selezionate</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scatter.html">Grafico a dispersione</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scatter.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scatter.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="box.html">Grafico a scatola e baffi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="box.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="box.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bar.html">Grafico a Barre</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bar.html#plot-properties">Proprietà del Grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bar.html#plot-customizations">Personalizzazioni Grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="histogram.html">Istogramma</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="histogram.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="histogram.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pie.html">Grafico a torta</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pie.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pie.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="2dhistogram.html">Istogramma 2D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="2dhistogram.html#plot-properties">Proprietà del Grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2dhistogram.html#plot-customizations">Personalizzazioni Grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="polar.html">Grafico polare</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="polar.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polar.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ternary.html">Grafico ternario</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ternary.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ternary.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contour.html">Grafico a contorno</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contour.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contour.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="violin.html">Grafico a violino</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="violin.html#plot-properties">Proprietà del grafico</a></li>
+<li class="toctree-l2"><a class="reference internal" href="violin.html#plot-customizations">Personalizzazioni grafico</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="radar.html">Radar Plot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="radar.html#plot-properties">Plot Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radar.html#plot-customizations">Plot Customizations</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Menu navigazione dispositivi mobili" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DataPlotly</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Naviga tra le pagine">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Data Plotly</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/intro.md.txt" rel="nofollow"> Visualizza sorgente pagina</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="data-plotly">
+<h1>Data Plotly<a class="headerlink" href="#data-plotly" title="Link to this heading"></a></h1>
+<p>Data Plotly is a python plugin for QGIS that allows the creation of <a class="reference external" href="https://d3js.org/">D3</a> like plots thanks to the <a class="reference external" href="https://plot.ly/">Plotly library</a> and the python API.</p>
+<p>I grafici sono completamente <strong>dinamici</strong> in modo che tu possa interagire con il grafico ad esempio ingrandendo/rimpicciolendo oppure ricavando informazioni con il solo passaggio del mouse.</p>
+<p>Inoltre, i grafici e la mappa di QGIS sono <strong>connessi</strong> fra di loro, ovvero puoi selezionare gli elementi del grafico e vedere quali sono gli oggetti corrispondenti sulla mappa:</p>
+<figure>
+<img src="img/readme/plot_interaction_scatter_box.gif" class="align-center" alt="img/readme/plot_interaction_scatter_box.gif" />
+<figcaption>Plot and Map interaction</figcaption>
+</figure>
+<p>Per ogni grafico sono disponibili tantissime personalizzazioni</p>
+<figure>
+<img src="img/intro/scatter_example.png" class="align-center" alt="img/intro/scatter_example.png" />
+<figcaption>simple plot example</figcaption>
+</figure>
+<p>Con DataPlotly puoi creare molti grafici, anche tipologie di grafici diversi, sovrapporli sullo stesso grafico oppure caricarli in grafici diversi:</p>
+<figure>
+<img src="img/intro/example_overlay.png" class="align-center" alt="img/intro/example_overlay.png" />
+<figcaption>different plot types in the same map canvas</figcaption>
+</figure>
+<figure>
+<img src="img/intro/example_subplots.png" class="align-center" alt="img/intro/example_subplots.png" />
+<figcaption>different plot types in separated plot canvas</figcaption>
+</figure>
+<p>Ogni grafico ha la sua configurazione e personalizzazione che ti permetteranno di scegliere la migliore soluzione per le tue necessità.</p>
+<p>Oltre all’interattività del grafico, i grafici possono essere esportati come immagini <code class="docutils literal notranslate"><span class="pre">png</span></code> statiche oppure come file <code class="docutils literal notranslate"><span class="pre">html</span></code>. I file <code class="docutils literal notranslate"><span class="pre">html</span></code> mantengono l”<em>interattività</em> del grafico.</p>
+<p>Infine, il <strong>codice del grafico</strong> può essere copiato e incollato dovunque tu voglia, per esempio in una cornice html del compositore di stampe di QGIS o in un sito web.</p>
+<p><a class="reference external" href="https://plot.ly/">Plotly library</a> javascript code is saved in the local plugin folder so the plugin is usable also without any Internet connection.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Piè di pagina">
+        <a href="index.html" class="btn btn-neutral float-left" title="DataPlotly documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Precedente</a>
+        <a href="basic_usage.html" class="btn btn-neutral float-right" title="Utilizzo basico di DataPlotly" accesskey="n" rel="next">Prossimo <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017 - 2026, Matteo Ghetta.</p>
+  </div>
+
+  Realizzato con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
+    fornito da <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Read the Docs</span>
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+    <dl>
+        <dt>Languages</dt>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/en/intro.html">en</a></dd>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/it/intro.html">it</a></dd>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/es/intro.html">es</a></dd>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/fr/intro.html">fr</a></dd>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/nl/intro.html">nl</a></dd>
+        
+        <dd><a href="https://ghtmtt.github.io/DataPlotly/sv/intro.html">sv</a></dd>
+        
+    </dl>
+      
+      
+      
+      <hr/>
+      Free document hosting provided by <a href="http://www.readthedocs.org">Read the Docs</a>.
+ 
+    </div>
+  </div>
+
+ <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
