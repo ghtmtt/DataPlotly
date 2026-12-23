@@ -98,10 +98,10 @@ class PlotType:
         title = settings.data_defined_title if settings.data_defined_title else settings.layout.get('title', '')
         if isinstance(title, str):
             title = {"text": title}
-        title["font"] = {
-            "size": settings.layout.get('font_title_size', 10),
-            "color": settings.layout.get('font_title_color', "#000"),
-            "family": settings.layout.get('font_title_family', "Arial"),
+            title["font"] = {
+                "size": settings.layout.get('font_title_size', 10),
+                "color": settings.layout.get('font_title_color', "#000"),
+                "family": settings.layout.get('font_title_family', "Arial"),
         }
 
         layout = graph_objs.Layout(
