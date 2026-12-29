@@ -38,6 +38,7 @@ from qgis.core import (
     QgsPropertyCollection,
     QgsPropertyDefinition,
     QgsReferencedRectangle,
+    QgsSymbolLayerUtils,
     QgsTextFormat,
 )
 from qgis.gui import QgsMessageBar, QgsPanelWidget, QgsPropertyOverrideButton
@@ -1257,6 +1258,7 @@ class DataPlotlyPanelWidget(QgsPanelWidget, WIDGET):  # pylint: disable=too-many
         # add widgets properties to the dictionary
 
         # build the layout customizations
+        grid_color = self.layout_grid_axis_color.color()
         layout_properties = {'legend': self.show_legend_check.isChecked(),
                              'legend_orientation': 'h' if self.orientation_legend_check.isChecked() else 'v',
 
@@ -1308,7 +1310,8 @@ class DataPlotlyPanelWidget(QgsPanelWidget, WIDGET):  # pylint: disable=too-many
             'bargaps': self.bar_gap.value(),
             'additional_info_expression': self.additional_info_combo.expression(),
             'bins_check': self.bins_check.isChecked(),
-            'gridcolor': self.layout_grid_axis_color.color().name()}
+            'gridcolor': f"rgba({grid_color.red()}, {grid_color.green()}, {grid_color.blue()}, {grid_color.alphaF()})"
+        }
         settings = PlotSettings(plot_type=self.ptype, properties=plot_properties, layout=layout_properties,
                                 source_layer_id=self.layer_combo.currentLayer().id(
                                 ) if self.layer_combo.currentLayer() else None,
@@ -1479,8 +1482,10 @@ class DataPlotlyPanelWidget(QgsPanelWidget, WIDGET):  # pylint: disable=too-many
         self.bins_value.setValue(settings.properties.get('bins', 0))
         self.bar_gap.setValue(settings.layout.get('bargaps', 0))
         self.show_legend_check.setChecked(settings.layout.get('legend', True))
-        self.layout_grid_axis_color.setColor(
-            QColor(settings.layout.get('gridcolor') or '#bdbfc0'))
+        grid_color, _ = QgsSymbolLayerUtils.parseColorWithAlpha(settings.layout.get('gridcolor'))
+        if not grid_color.isValid():
+            grid_color = QColor('#bdbfc0')
+        self.layout_grid_axis_color.setColor(grid_color)
         self.pie_hole.setValue(settings.properties.get('pie_hole', 0))
         if settings.properties.get('y_fields_combo'):
             for name in settings.properties.get('y_fields_combo', '').split(", "):
@@ -1490,7 +1495,7 @@ class DataPlotlyPanelWidget(QgsPanelWidget, WIDGET):  # pylint: disable=too-many
         )
         self.y_combo_radar_label.setExpression(settings.properties.get('y_combo_radar_label', ''))
         self.threshold.setChecked(settings.properties.get('threshold', True))
-        self.threshold_value.setValue(settings.properties.get('threshold_value', 1))     
+        self.threshold_value.setValue(settings.properties.get('threshold_value', 1))
         self.fill.setChecked(settings.properties.get('fill', False))
         self.scatterline_gaps_check.setChecked(settings.properties.get('connect_gaps',False))
         self.scatterline_interpolation_combo.setCurrentText(settings.properties.get('interpolation_shape', 'linear'))
